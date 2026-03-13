@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Support Chatbot</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+        }
+
+        .chatbox {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 70%;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="chatbox">
+
+        <h2>Student Support Chatbot</h2>
+
+        <div id="chat"></div>
+
+        <input id="userInput" placeholder="Ask your question">
+        <button onclick="reply()">Send</button>
+
+    </div>
+
+    <script>
+
+        function reply() {
+
+            let input = document.getElementById("userInput").value;
+
+            let response = "";
+
+            if (input.includes("study")) {
+                response = "Create a daily study schedule and revise regularly.";
+            }
+
+            else if (input.includes("exam")) {
+                response = "Prepare short notes and practice previous year question papers.";
+            }
+
+            else if (input.includes("project")) {
+                response = "You can build projects like a chatbot, website, or mobile app.";
+            }
+
+            else {
+                response = "Sorry, ask me about study tips, exams or projects.";
+            }
+
+            document.getElementById("chat").innerHTML += "<p><b>You:</b> " + input + "</p>";
+            document.getElementById("chat").innerHTML += "<p><b>Bot:</b> " + response + "</p>";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
